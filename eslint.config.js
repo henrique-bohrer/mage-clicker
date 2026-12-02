@@ -1,1 +1,1 @@
-module.exports = { rules: {} };
+export default [{ rules: {} }];

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clicker de Magos Elementais</title>
+    <title>Mage Clicker — Magos Elementais</title>
     <link rel="stylesheet" href="style.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
@@ -12,239 +12,154 @@
   </head>
   <body>
     <div id="app">
-      <!-- Intro Screen para interação inicial do usuário -->
-      <div
-        id="intro-screen"
-        class="screen"
-        style="
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          background: #000;
-          z-index: 1000;
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-        "
-      >
-        <h1
-          style="
-            color: #fff;
-            margin-bottom: 20px;
-            font-size: 2rem;
-            text-shadow: 0 0 10px #ff00ff;
-          "
-        >
-          Bem-vindo ao Mage Clicker
-        </h1>
-        <p
-          style="
-            color: #aaa;
-            margin-bottom: 30px;
-            font-size: 0.8rem;
-            text-align: center;
-            max-width: 80%;
-          "
-        >
-          Mergulhe em um mundo de magias elementais.<br />
-          Clique para jogar e ouvir a lenda.
+      <!-- Tela de Introdução -->
+      <div id="intro-screen" class="screen intro-screen">
+        <h1 class="intro-title">Mage Clicker</h1>
+        <p class="intro-subtitle">
+          Canalize o poder dos elementos, forje feitiços lendários<br />
+          e conquiste as masmorras arcanas.
         </p>
-        <button
-          id="start-intro-btn"
-          class="element-btn"
-          style="--btn-color: #8a2be2; font-size: 1rem; padding: 15px 30px"
-        >
-          Início
+        <button id="start-intro-btn" class="element-btn intro-start-btn">
+          Iniciar Jornada
         </button>
       </div>
 
-      <!-- Modal de Configurações -->
-      <div
-        id="config-modal"
-        class="screen hidden"
-        style="
-          background: rgba(0, 0, 0, 0.9);
-          z-index: 2000;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-        "
-      >
-        <div
-          style="
-            background: #222;
-            border: 4px solid #555;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            max-width: 400px;
-          "
-        >
-          <h2 style="color: #fff; margin-bottom: 20px">Configurações</h2>
-          <button
-            onclick="
-              document.getElementById('config-modal').classList.add('hidden')
-            "
-            style="
-              margin-bottom: 20px;
-              background: #444;
-              color: white;
-              padding: 10px;
-              width: 100%;
-            "
-          >
-            Voltar ao Jogo
-          </button>
-          <div style="border-top: 1px solid #555; margin: 20px 0"></div>
-          <h4 style="color: #ff5555; margin-bottom: 10px">Zona de Perigo</h4>
-          <p style="color: #aaa; font-size: 0.7rem; margin-bottom: 15px">
-            Atenção: Isso apagará TODO o seu progresso permanentemente.
-          </p>
-          <button
-            id="hard-reset-btn"
-            onclick="hardReset()"
-            style="
-              background: #880000;
-              color: white;
-              padding: 10px;
-              width: 100%;
-              border: 2px solid #ff0000;
-            "
-          >
-            Reiniciar Tudo
-          </button>
-        </div>
-      </div>
       <!-- Tela de Seleção de Elemento -->
-      <div id="selection-screen" class="screen">
+      <div id="selection-screen" class="screen selection-screen">
         <h1>Escolha seu Elemento</h1>
-        <div class="element-grid">
-          <button
-            class="element-btn"
-            data-element="fogo"
-            style="--btn-color: #ff4500"
-          >
-            Fogo
-          </button>
-          <button
-            class="element-btn"
-            data-element="agua"
-            style="--btn-color: #1e90ff"
-          >
-            Água
-          </button>
-          <button
-            class="element-btn"
-            data-element="ar"
-            style="--btn-color: #00fa9a"
-          >
-            Ar
-          </button>
-          <button
-            class="element-btn"
-            data-element="eletricidade"
-            style="--btn-color: #ffd700"
-          >
-            Eletricidade
-          </button>
-          <button
-            class="element-btn"
-            data-element="terra"
-            style="--btn-color: #8b4513"
-          >
-            Terra
-          </button>
-          <button
-            class="element-btn"
-            data-element="luz"
-            style="--btn-color: #ffffff"
-          >
-            Luz
-          </button>
+        <p class="selection-hint">
+          Cada elemento concede uma passiva única e +25% de dano com feitiços do mesmo tipo.
+        </p>
+        <div id="element-grid" class="element-grid">
+          <!-- Cards dos 6 elementos gerados via JS -->
         </div>
       </div>
 
-      <!-- Tela do Jogo Principal -->
+      <!-- Tela Principal do Jogo -->
       <div id="game-screen" class="screen hidden">
-      <div id="adventure-screen" class="hidden">
-        <div id="battle-container"></div>
-      </div>
-        <header>
-          <button
-            id="config-btn"
-            onclick="abrirConfig()"
-            style="
-              position: absolute;
-              top: 10px;
-              right: 10px;
-              background: transparent;
-              border: none;
-              font-size: 1.2rem;
-              cursor: pointer;
-              filter: grayscale(1);
-            "
-          >
-            ⚙️
-          </button>
+        <header class="game-header">
           <div class="stats">
             <div class="stat-column">
-              <p>Nv: <span id="level-display">1</span></p>
-              <div style="display: flex; align-items: center; gap: 5px">
-                <span>XP:</span>
+              <div class="stat-row">
+                <span>Nv <strong id="level-display">1</strong></span>
+                <span id="element-badge" class="element-badge">Elemento</span>
+              </div>
+              <div class="xp-row">
+                <span class="xp-label">XP</span>
                 <div class="xp-progress-bg">
                   <div id="xp-progress-bar"></div>
-                  <span class="xp-text"
-                    ><span id="xp-display">0</span>/<span id="xp-max-display"
-                      >100</span
-                    ></span
-                  >
+                  <span class="xp-text">
+                    <span id="xp-display">0</span>/<span id="xp-max-display">100</span>
+                  </span>
                 </div>
               </div>
             </div>
+
             <div class="stat-column">
-              <p>Mana: <span id="mana-display">0</span></p>
-              <p>Mana/s: <span id="mana-per-sec-display">0</span></p>
+              <p>Mana: <strong id="mana-display" class="text-mana">0</strong></p>
+              <p class="stat-sub">
+                <span id="mana-per-sec-display">0</span>/s ·
+                <span id="mana-per-click-display">1</span>/clique
+              </p>
             </div>
+
             <div class="stat-column">
               <p>
                 Diamantes:
-                <span id="diamonds-display" style="color: #00ffff">0</span>
+                <strong id="diamonds-display" class="text-diamond">0</strong>
               </p>
-              <p>Prestige: <span id="prestige-display">1</span>x</p>
+              <p class="stat-sub">
+                Prestígio: <strong id="prestige-display" class="text-prestige">1x</strong> ·
+                <strong id="essences-display" class="text-essence">0</strong>★
+              </p>
             </div>
           </div>
-          <div class="rebirth-container">
-            <button id="rebirth-btn" disabled>Renascer</button>
-            <div class="rebirth-progress-bg">
-              <div id="rebirth-progress-bar"></div>
+
+          <div class="header-actions">
+            <div class="rebirth-container">
+              <button id="rebirth-btn" disabled>Renascer</button>
+              <div class="rebirth-progress-bg">
+                <div id="rebirth-progress-bar"></div>
+              </div>
+              <p id="rebirth-percentage">0% (Req: 1.00B)</p>
             </div>
-            <p id="rebirth-percentage" style="font-size: 0.6rem">
-              0% (Requer 1T Mana)
-            </p>
+            <button id="config-btn" class="config-btn" title="Configurações" aria-label="Configurações">
+              ⚙️
+            </button>
           </div>
         </header>
 
-        <main>
-          <div class="canvas-container">
-            <canvas id="gameCanvas" width="400" height="400"></canvas>
-          </div>
+        <main class="game-main">
+          <!-- Área Central do Canvas -->
+          <section class="canvas-stage">
+            <div class="canvas-container">
+              <canvas id="gameCanvas" width="440" height="400"></canvas>
 
-          <aside class="sidebar">
+              <!-- Barra de Combo do Clicker (oculta durante batalha) -->
+              <div id="combo-hud" class="combo-hud">
+                <span id="combo-label">Combo 1.0x</span>
+                <div class="combo-bar-bg">
+                  <div id="combo-bar-fill"></div>
+                </div>
+              </div>
+
+              <!-- Dica/Ações da Animação de Caixa -->
+              <div id="box-skip-hint" class="box-skip-hint hidden">
+                Clique para pular animação
+              </div>
+              <div id="box-reveal-actions" class="box-reveal-actions hidden">
+                <button id="box-open-again-btn" class="btn-pixel btn-primary">
+                  Abrir Outra
+                </button>
+                <button id="box-open-inv-btn" class="btn-pixel">
+                  Inventário
+                </button>
+                <button id="box-close-reveal-btn" class="btn-pixel btn-secondary">
+                  Continuar
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Painel de Batalha Integrado (visível apenas no Modo Aventura, sem cobrir o Canvas) -->
+          <aside id="battle-panel" class="battle-panel hidden">
+            <div class="battle-panel-header">
+              <h3 id="battle-dungeon-title">Batalha!</h3>
+              <button id="auto-battle-btn" class="btn-pixel btn-small">
+                Auto: OFF
+              </button>
+            </div>
+
+            <div id="battle-status-bar" class="battle-status-bar">
+              <!-- Badges de HP, Escudo, Buffs -->
+            </div>
+
+            <div id="batalha-log" class="battle-log">
+              Prepare-se para a batalha...
+            </div>
+
+            <div id="poderes-batalha-container" class="battle-actions-grid">
+              <!-- Botões de poderes ou opções de evento/pós-chefe -->
+            </div>
+
+            <div id="mapa-aventura" class="adventure-map">
+              <!-- Mapa visual de 5 salas -->
+            </div>
+
+            <button id="btn-leave-adventure" class="btn-pixel btn-danger full-width">
+              Fugir da Masmorra
+            </button>
+          </aside>
+
+          <!-- Barra de Ícones (oculta durante batalha) -->
+          <aside id="main-sidebar" class="sidebar">
             <div class="icon-menu">
               <button class="icon-btn" data-target="loja" title="Loja">
                 <img src="assets/images/Loja.png" alt="Loja" />
                 <span class="icon-label">Loja</span>
               </button>
               <button class="icon-btn" data-target="quests" title="Quests">
+                <span id="quest-ready-badge" class="notif-badge hidden">0</span>
                 <img src="assets/images/Quests.png" alt="Quests" />
                 <span class="icon-label">Quests</span>
               </button>
@@ -252,182 +167,215 @@
                 <img src="assets/images/Caixas.png" alt="Caixas" />
                 <span class="icon-label">Caixas</span>
               </button>
-              <button
-                class="icon-btn"
-                data-target="inventario"
-                title="Inventário"
-              >
+              <button class="icon-btn" data-target="inventario" title="Inventário">
                 <img src="assets/images/Inventário.png" alt="Inventário" />
                 <span class="icon-label">Inventário</span>
               </button>
-              <button
-                class="icon-btn"
-                data-target="aventuras"
-                title="Aventuras"
-              >
+              <button class="icon-btn" data-target="aventuras" title="Aventuras">
                 <img src="assets/images/Aventuras.png" alt="Aventuras" />
                 <span class="icon-label">Aventuras</span>
               </button>
             </div>
-
-            <div id="loja-tab" class="tab-content active">
-              <div
-                class="mana-converter"
-                style="
-                  margin-bottom: 20px;
-                  padding: 10px;
-                  background: #222;
-                  border: 2px solid #555;
-                  text-align: center;
-                "
-              >
-                <h4
-                  style="color: #00ffff; font-size: 10px; margin-bottom: 10px"
-                >
-                  Conversor de Mana
-                </h4>
-                <p style="font-size: 8px; color: #aaa; margin-bottom: 10px">
-                  Converta 1 Milhão de Mana em 10 Diamantes.
-                </p>
-                <button
-                  onclick="converterManaEmDiamantes()"
-                  style="
-                    width: 100%;
-                    padding: 10px;
-                    background: #008888;
-                    color: white;
-                    border: 2px solid #00ffff;
-                    font-family: &quot;Press Start 2P&quot;, cursive;
-                    font-size: 8px;
-                    cursor: pointer;
-                  "
-                >
-                  Converter
-                </button>
-              </div>
-              <h3 style="margin-bottom: 10px; color: #ffd700">Upgrades</h3>
-              <div id="upgrades-container">
-                <!-- Upgrades vão aqui via JS -->
-              </div>
-            </div>
-
-            <div id="quests-tab" class="tab-content">
-              <div id="quests-container">
-                <!-- Quests via JS -->
-              </div>
-            </div>
-
-            <div id="caixas-tab" class="tab-content">
-              <div id="caixas-container">
-                <!-- Lootboxes via JS -->
-              </div>
-            </div>
-
-            <div id="inventario-tab" class="tab-content">
-              <div class="inv-controls" style="margin-bottom: 10px">
-                <label style="font-size: 0.7rem">Filtrar: </label>
-                <select
-                  id="inv-filter"
-                  onchange="renderizarInventario()"
-                  style="
-                    background: #222;
-                    color: #fff;
-                    font-family: &quot;Press Start 2P&quot;, cursive;
-                    font-size: 0.6rem;
-                    padding: 5px;
-                    border: 1px solid #444;
-                  "
-                >
-                  <option value="rarity">Raridade</option>
-                  <option value="alpha">Alfabética</option>
-                </select>
-              </div>
-              <h3>Equipamentos</h3>
-              <div id="equipados-container" class="inv-grid">
-                <!-- Equipados via JS -->
-              </div>
-              <h3 style="margin-top: 15px">Poderes Equipados (Aventura)</h3>
-              <button
-                onclick="equiparMelhoresPoderes()"
-                style="
-                  margin-bottom: 5px;
-                  background: #550055;
-                  color: #fff;
-                  font-size: 0.6rem;
-                  padding: 5px;
-                "
-              >
-                Equipar o Melhor
-              </button>
-              <div id="poderes-equipados-container" class="inv-grid">
-                <!-- Poderes equipados via JS -->
-              </div>
-              <h3 style="margin-top: 15px">Mochila</h3>
-              <div id="mochila-container" class="inv-grid">
-                <!-- Mochila via JS -->
-              </div>
-            </div>
-
-            <div id="aventuras-tab" class="tab-content">
-              <div id="aventuras-container">
-                <!-- Aventuras via JS -->
-              </div>
-              <div id="batalha-ui" class="hidden">
-                <h3
-                  style="
-                    text-align: center;
-                    margin-bottom: 10px;
-                    color: #ff5555;
-                  "
-                >
-                  Batalha!
-                </h3>
-                <p
-                  id="batalha-log"
-                  style="
-                    font-size: 0.6rem;
-                    color: #fff;
-                    background: #222;
-                    padding: 10px;
-                    min-height: 40px;
-                    margin-bottom: 10px;
-                  "
-                ></p>
-                <div
-                  id="poderes-batalha-container"
-                  class="inv-grid"
-                  style="grid-template-columns: 1fr 1fr; gap: 5px"
-                >
-                  <!-- Botões de ataque dos poderes equipados -->
-                </div>
-                <button
-                  id="btn-leave-adventure"
-                  style="
-                    margin-top: 20px;
-                    width: 100%;
-                    padding: 10px;
-                    background: #555;
-                    color: white;
-                  "
-                  onclick="sairAventura()"
-                >
-                  Fugir da Batalha
-                </button>
-              </div>
-            </div>
-
-            <!-- Modais -->
-            <div id="modal-overlay" class="hidden">
-              <div id="modal-content-box">
-                <button id="close-modal-btn">X</button>
-                <h2 id="modal-title">Título</h2>
-                <div id="modal-body"></div>
-              </div>
-            </div>
           </aside>
         </main>
       </div>
+
+      <!-- Armazenamento Oculto das Abas (movidas dinamicamente para o Modal) -->
+      <div id="tab-storage" class="hidden">
+        <!-- Aba Loja -->
+        <div id="loja-tab" class="tab-content">
+          <div class="subtab-bar">
+            <button id="shop-subtab-upgrades" class="subtab-btn active" data-subtab="upgrades">
+              Upgrades
+            </button>
+            <button id="shop-subtab-prestige" class="subtab-btn" data-subtab="prestige">
+              Prestígio (★)
+            </button>
+          </div>
+
+          <div id="shop-panel-upgrades">
+            <div class="mana-converter">
+              <div class="converter-info">
+                <h4>Conversor de Mana</h4>
+                <p id="converter-desc">500k Mana → 10 Diamantes</p>
+              </div>
+              <div class="converter-actions">
+                <button id="convert-1-btn" class="btn-pixel btn-cyan btn-small">x1</button>
+                <button id="convert-10-btn" class="btn-pixel btn-cyan btn-small">x10</button>
+                <button id="convert-max-btn" class="btn-pixel btn-cyan btn-small">Máx</button>
+              </div>
+            </div>
+
+            <div class="shop-toolbar">
+              <h3>Upgrades</h3>
+              <div class="buy-amount-group">
+                <button class="buy-qty-btn active" data-qty="1">x1</button>
+                <button class="buy-qty-btn" data-qty="10">x10</button>
+                <button class="buy-qty-btn" data-qty="max">Máx</button>
+              </div>
+            </div>
+
+            <div id="upgrades-container"></div>
+          </div>
+
+          <div id="shop-panel-prestige" class="hidden">
+            <div class="prestige-shop-header">
+              <p>Essências disponíveis: <strong id="prestige-shop-essences" class="text-essence">0★</strong></p>
+              <p class="muted-small">Melhorias permanentes mantidas após Renascer.</p>
+            </div>
+            <div id="prestige-upgrades-container"></div>
+          </div>
+        </div>
+
+        <!-- Aba Quests -->
+        <div id="quests-tab" class="tab-content">
+          <p class="tab-intro">
+            Conclua metas para evoluir o nível de cada trilha e ganhar Diamantes + XP infinitamente!
+          </p>
+          <div id="quests-container"></div>
+        </div>
+
+        <!-- Aba Caixas -->
+        <div id="caixas-tab" class="tab-content">
+          <p class="tab-intro">
+            Abra caixas com Diamantes para conseguir Equipamentos (HP, Defesa, Mana) e Poderes Elementais.
+          </p>
+          <div id="caixas-container"></div>
+        </div>
+
+        <!-- Aba Inventário -->
+        <div id="inventario-tab" class="tab-content">
+          <div class="inv-toolbar">
+            <div class="inv-filter-group">
+              <label for="inv-filter">Ordenar:</label>
+              <select id="inv-filter">
+                <option value="rarity">Raridade</option>
+                <option value="alpha">Alfabética</option>
+              </select>
+            </div>
+            <div class="inv-quick-actions">
+              <button id="equip-best-gear-btn" class="btn-pixel btn-small btn-primary">
+                Melhores Equips
+              </button>
+              <button id="equip-best-powers-btn" class="btn-pixel btn-small btn-purple">
+                Melhores Poderes
+              </button>
+              <button id="recycle-all-btn" class="btn-pixel btn-small btn-cyan">
+                Reciclar Sobras
+              </button>
+            </div>
+          </div>
+
+          <div id="inv-stats-summary" class="inv-stats-summary"></div>
+
+          <h3 class="inv-section-title">Equipamentos Ativos</h3>
+          <div id="equipados-container" class="inv-grid inv-grid-3"></div>
+
+          <h3 class="inv-section-title">Poderes Equipados (Aventura)</h3>
+          <div id="poderes-equipados-container" class="inv-grid inv-grid-4"></div>
+
+          <h3 class="inv-section-title">Mochila — Equipamentos</h3>
+          <div id="mochila-equip-container" class="inv-grid"></div>
+
+          <h3 class="inv-section-title">Mochila — Poderes (3 iguais = Fusão!)</h3>
+          <div id="mochila-poderes-container" class="inv-grid"></div>
+        </div>
+
+        <!-- Aba Aventuras -->
+        <div id="aventuras-tab" class="tab-content">
+          <div id="adventure-mage-preview" class="adventure-mage-preview"></div>
+          <div id="aventuras-container"></div>
+        </div>
+      </div>
+
+      <!-- Modal Principal das Abas -->
+      <div id="modal-overlay" class="modal-backdrop hidden">
+        <div id="modal-content-box" class="modal-box">
+          <button id="close-modal-btn" class="close-modal-btn" aria-label="Fechar">X</button>
+          <h2 id="modal-title" class="modal-title">Título</h2>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+
+      <!-- Modal de Renascimento (Prestígio + Troca de Elemento) -->
+      <div id="rebirth-modal" class="modal-backdrop hidden">
+        <div class="modal-box modal-compact">
+          <button id="close-rebirth-modal-btn" class="close-modal-btn" aria-label="Fechar">X</button>
+          <h2 class="modal-title">Renascer</h2>
+          <div class="modal-body">
+            <div id="rebirth-summary" class="rebirth-summary"></div>
+            <h4 class="rebirth-el-title">Escolha seu Elemento para o próximo ciclo:</h4>
+            <div id="rebirth-element-grid" class="rebirth-element-grid"></div>
+            <button id="confirm-rebirth-btn" class="btn-pixel btn-purple full-width">
+              Confirmar Renascimento
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Configurações -->
+      <div id="config-modal" class="modal-backdrop hidden">
+        <div class="modal-box modal-compact">
+          <button id="close-config-btn" class="close-modal-btn" aria-label="Fechar">X</button>
+          <h2 class="modal-title">Configurações</h2>
+          <div class="modal-body config-body">
+            <div class="config-section">
+              <h4>Áudio</h4>
+              <div class="slider-row">
+                <label for="sfx-volume-slider">Volume SFX</label>
+                <input id="sfx-volume-slider" type="range" min="0" max="100" value="60" />
+                <span id="sfx-volume-value">60%</span>
+              </div>
+              <div class="config-btn-row">
+                <button id="toggle-mute-btn" class="btn-pixel btn-primary">Som: Ligado</button>
+                <button id="toggle-voice-btn" class="btn-pixel btn-primary">Vozes: Ligadas</button>
+              </div>
+            </div>
+
+            <div class="config-section">
+              <h4>Backup do Save</h4>
+              <p class="muted-small">Exporte ou importe seu progresso em texto.</p>
+              <textarea
+                id="save-code-textarea"
+                class="save-textarea"
+                rows="3"
+                placeholder="Cole um código de save aqui para importar ou clique em Exportar..."
+              ></textarea>
+              <div class="config-btn-row">
+                <button id="export-save-btn" class="btn-pixel btn-cyan">Exportar Save</button>
+                <button id="import-save-btn" class="btn-pixel btn-primary">Importar Save</button>
+              </div>
+            </div>
+
+            <div class="config-section danger-zone">
+              <h4>Zona de Perigo</h4>
+              <p class="muted-small">
+                Atenção: apaga todo o progresso permanentemente (sem bônus de prestígio).
+              </p>
+              <button id="hard-reset-btn" class="btn-pixel btn-danger full-width">
+                Reiniciar Tudo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Confirmação Pixel-Art -->
+      <div id="confirm-modal" class="modal-backdrop hidden">
+        <div class="modal-box modal-tiny">
+          <h3 id="confirm-modal-title" class="modal-title">Confirmar</h3>
+          <p id="confirm-modal-msg" class="confirm-msg"></p>
+          <div class="config-btn-row">
+            <button id="confirm-cancel-btn" class="btn-pixel btn-secondary">Cancelar</button>
+            <button id="confirm-ok-btn" class="btn-pixel btn-primary">Confirmar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Container de Toasts -->
+      <div id="toast-container"></div>
     </div>
-    <script src="script.js"></script>
+
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>
